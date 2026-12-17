@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小云的右键菜单 · 交互预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 25% 30%,#fff8e9,transparent 55%),linear-gradient(130deg,#f5efff,#dae8f8);color:#37344e;font:15px "Microsoft Yahei",sans-serif;min-height:100vh;display:grid;place-content:center;padding:22px}main{display:flex;gap:30px;align-items:center;justify-content:center;flex-wrap:wrap}section{text-align:center;width:260px}aside{background:#ffffffed;width:min(370px,92vw);padding:20px;border-radius:25px;box-shadow:0 18px 55px #4c457c20}h2{font-size:19px;margin:0}small,footer{color:#706c86;font-size:13px}button{border:0;border-radius:13px;color:inherit;font:inherit;cursor:pointer;background:#f5f4fb;padding:12px 8px}button:hover,button:focus-visible{background:#e7e2ff;outline:2px solid #bfb1fc}header,nav,article{display:flex;align-items:center;gap:8px}header{justify-content:space-between}nav{margin:17px 0}nav button{flex:1;background:#fff2e3}article{display:grid;grid-template-columns:1fr 1fr}article button{text-align:left;padding-left:15px}hr{border:0;border-top:1px solid #eeecf5;margin:15px 0}#cat{font-size:104px;background:transparent;display:block;margin:10px auto;position:relative;filter:drop-shadow(0 12px 6px #49436520)}#hat{position:absolute;top:-4px;left:38px;font-size:42px}#say{display:inline-block;padding:13px 17px;background:white;border-radius:18px 18px 18px 4px;line-height:1.6}footer{text-align:center;margin-top:28px}#restore{background:#ffffffaa}#mode{color:#7059ad}button[hidden]{display:none}
+</style>
+<main><section><div id="say" role="status">今天想一起做点什么？</div><button id="cat" aria-label="小云，右键切换菜单"><span id="face">🐱</span><span id="hat"></span></button><button id="restore">右键小云或点这里打开菜单</button></section>
+<aside id="menu"><header><h2 id="title"></h2><button id="back"></button></header><nav id="quick"></nav><article id="list"></article><hr><small id="mode"></small></aside></main>
+<footer>右键菜单交互预览 · 试试右键固定喜欢的动作 · 系统操作和计时仅演示反馈</footer>
+<script>
+const el=id=>document.getElementById(id);
+const groups={
+'💕 亲近':['摸摸头','抱一抱','挠下巴','击个掌','夸夸它','哄睡'],
+'🍓 照顾':['小鱼干','喝点水','草莓蛋糕','梳梳毛','盖被子','叫醒'],
+'🎾 玩耍':['猜拳','抛硬币','追光标','扔毛球','跳支舞','捉迷藏'],
+'☕ 陪伴':['专注 25 分钟','休息 5 分钟','提醒喝水','给我打气','安静陪我','结束陪伴'],
+'🎀 装扮':['戴皇冠','别朵花','蝴蝶结','摘下饰品','换宠物','编辑动作'],
+'🪟 桌面':['靠边坐','自由散步','暂停走动','调整大小','鼠标穿透','隐藏','设置','退出']};
+const lines=['呼噜呼噜～','抱紧一点，就一小会儿。','这里！再往左一点～','啪！今天也很有默契。','被你发现我的厉害了！','呼……晚安。','咔嚓，尾巴都开心得翘起来了！','咕嘟咕嘟，你也喝一口吧。','鼻尖沾到奶油了！','梳好了，摸起来软乎乎的。','好暖和，睡啦。','早呀，伸个懒腰！','你先出！','结果是……','让我追十秒，别跑太快！','接住了！再来一次？','左摇右摆，转个圈～','躲好啦，数到三再找我。','我陪你专注，时间到就提醒你。','站起来，伸个懒腰吧。','下次喝水我来提醒。','先做最小的一步，我陪你。','我会乖乖待在这里。','辛苦啦，今天也有进展！','今天我是小国王。','春天到了！','打好蝴蝶结啦。','清清爽爽！','打开角色库','打开动作编辑器','我去旁边坐。','出发去探险！','好，我就在这里。','打开缩放滑块','可从托盘关闭穿透','可从托盘恢复显示','打开设置中心','退出应用'];
+const replies=Object.fromEntries(Object.values(groups).flat().map((k,i)=>[k,lines[i]]));
+let pins=['摸摸头','小鱼干','猜拳'],page='',state='自在',sleep=false;
+function btn(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;if(label in replies)b.oncontextmenu=e=>{e.preventDefault();pins=[label,...pins.filter(x=>x!==label)].slice(0,3);render();el('say').textContent='已把「'+label+'」放在最前面。'};return b}
+function render(p=page){page=p;el('title').textContent=p||'小云的日常';el('back').textContent=p?'‹ 返回':'关闭';el('quick').replaceChildren(...(sleep?['盖被子','安静陪我','叫醒']:pins).map(k=>btn(k,()=>act(k))));el('list').replaceChildren(...(groups[p]||Object.keys(groups)).map(k=>btn(k,()=>groups[k]?render(k):act(k))));el('mode').textContent='小云 · '+(sleep?'睡梦中':state)+'　 /　右键动作可置顶'}
+function act(k){
+if(k==='猜拳'){el('say').textContent='你出什么？';el('list').replaceChildren(...['石头','剪刀','布'].map((x,i)=>btn(x,()=>{let j=Math.floor(Math.random()*3);el('say').textContent='我出'+['石头','剪刀','布'][j]+'！'+['平局～','你赢啦！','我赢啦！'][(j-i+3)%3];render()})));el('back').textContent='‹ 返回';return}
+let msg=replies[k];if(k==='抛硬币')msg=Math.random()<.5?'正面！':'反面！';
+if(['哄睡','盖被子','叫醒'].includes(k))sleep=k!=='叫醒';
+if(groups['☕ 陪伴'].includes(k)&&!['给我打气','提醒喝水'].includes(k))state=k==='结束陪伴'?'自在':k;
+const hats={'戴皇冠':'👑','别朵花':'🌸','蝴蝶结':'🎀','摘下饰品':''};if(k in hats)el('hat').textContent=hats[k];
+el('face').textContent=sleep?'😴':k==='抱一抱'?'😻':'😸';el('say').textContent=msg;
+el('cat').animate([{transform:'none'},{transform:k==='跳支舞'?'rotate(-28deg)':'translateY(-12px)'},{transform:'none'}],{duration:420,iterations:k==='跳支舞'?3:1});render()}
+function toggle(){el('menu').hidden=!el('menu').hidden;render('')}
+el('cat').oncontextmenu=e=>{e.preventDefault();toggle()};el('cat').onclick=()=>act(sleep?'叫醒':'摸摸头');el('restore').onclick=()=>{el('menu').hidden=false;render('')};el('back').onclick=()=>page||el('back').textContent==='‹ 返回'?render(''):toggle();document.onkeydown=e=>{if(e.key==='Escape'&&!el('menu').hidden)el('back').click()};render('')
+</script></html>

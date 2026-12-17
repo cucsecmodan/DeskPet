@@ -1,0 +1,28 @@
+<Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+<Canvas Width="200" Height="200">
+<Canvas.Resources>
+<Style TargetType="Path">
+ <Setter Property="Stroke" Value="#563948"/><Setter Property="StrokeThickness" Value="5"/>
+ <Setter Property="Fill" Value="#FFF4DD"/><Setter Property="StrokeLineJoin" Value="Round"/><Setter Property="StrokeEndLineCap" Value="Round"/><Setter Property="StrokeStartLineCap" Value="Round"/>
+</Style>
+</Canvas.Resources>
+<Ellipse Width="155" Height="14" Fill="#24493041" Canvas.Left="22" Canvas.Top="182"/>
+<Path Data="M137 155 C179 162 158 117 182 120 C205 124 189 193 139 181Z" Fill="#ECA570"/>
+<Path Data="M60 105 C33 140 36 192 66 187 Q100 183 134 187 C167 190 164 135 140 105Z"/>
+<Path Data="M25 69 Q16 9 35 11 Q46 10 72 31 Q100 24 128 31 Q163 3 171 15 Q179 24 175 69 C207 153 -6 153 25 69Z"/>
+<Path Data="M27 63 Q21 11 36 14 Q50 17 70 33 Q76 64 51 69 Q32 73 27 63" StrokeThickness="0" Fill="#EEAB76"/>
+<Path Data="M131 33 Q161 8 169 16 Q177 25 172 66 Q151 76 137 59Z" StrokeThickness="0" Fill="#958493"/>
+<Path Data="M34 47 L34 24 55 37 M145 37 L166 24 166 47" Fill="#FFB4AC" StrokeThickness="0"/>
+<Path Data="M43 67 Q52 60 61 63 M139 63 Q148 60 157 67" Fill="Transparent" StrokeThickness="3"/>
+<Ellipse Canvas.Left="38" Canvas.Top="87" Width="26" Height="13" Fill="#FFB6AE"/>
+<Ellipse Canvas.Left="136" Canvas.Top="87" Width="26" Height="13" Fill="#FFB6AE"/>
+<Canvas Name="Eyes">
+<Path Data="M64 76 v9 M136 76 v9" StrokeThickness="13"/>
+<Path Data="M62 75 h1 M134 75 h1" Stroke="White" StrokeThickness="4"/>
+</Canvas>
+<Path Name="Closed" Visibility="Hidden" Data="M55 81 Q64 89 73 81 M127 81 Q136 89 145 81" Fill="Transparent"/>
+<Path Data="M96 84 L104 84 100 88Z M100 88 Q95 100 86 92 M100 88 Q105 100 114 92" StrokeThickness="3.5" Fill="#563948"/>
+<Path Data="M65 130 Q100 145 135 130" Stroke="#CD6A57" StrokeThickness="10"/>
+<Ellipse Canvas.Left="90" Canvas.Top="133" Width="20" Height="20" Fill="#FFD369" Stroke="#563948" StrokeThickness="3"/>
+<Path Data="M67 158 C55 198 93 196 91 170 M133 158 C145 198 107 196 109 170"/>
+</Canvas></Viewbox>
